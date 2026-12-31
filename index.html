@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snow Chess Academy ♟</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10131d;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  background: #191e2d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+}
+
+.hero span {
+  color: #a78bfa;
+}
+
+button {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #7042d6;
+}
+
+section {
+  max-width: 900px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #1c2232;
+  padding: 22px;
+  border-radius: 14px;
+}
+
+.card h3 {
+  color: #a78bfa;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(8,1fr);
+  width: min(90vw,480px);
+  margin: 20px auto;
+  border: 4px solid #333;
+}
+
+.square {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(20px,7vw,43px);
+  cursor: pointer;
+}
+
+.light { background: #f0d9b5; }
+.dark { background: #779556; }
+
+.selected {
+  outline: 4px solid #a78bfa;
+  outline-offset: -4px;
+}
+
+#message {
+  text-align: center;
+  color: #c4b5fd;
+}
+
+.contact {
+  text-align: center;
+  background: #1c2232;
+  border-radius: 18px;
+  padding: 35px 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♟ Snow Chess</div>
+  <nav>
+    <a href="#lernen">Lernen</a>
+    <a href="#spielen">Spielen</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Werde besser in <span>Schach.</span></h1>
+  <p>Von Anfänger bis Schachprofi. Dein Weg beginnt hier.</p>
+  <button onclick="document.getElementById('lernen').scrollIntoView()">
+    Jetzt lernen ♟
+  </button>
+</div>
+
+<section id="lernen">
+  <h2>📚 Schach lernen</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>♙ Bauern</h3>
+      <p>Bauern ziehen ein Feld nach vorne und schlagen diagonal.</p>
+    </div>
+
+    <div class="card">
+      <h3>♘ Springer</h3>
+      <p>Springer ziehen in einer L-Form und können Figuren überspringen.</p>
+    </div>
+
+    <div class="card">
+      <h3>♗ Läufer</h3>
+      <p>Läufer bewegen sich diagonal über das Brett.</p>
+    </div>
+
+    <div class="card">
+      <h3>♖ Turm</h3>
+      <p>Türme bewegen sich horizontal und vertikal.</p>
+    </div>
+
+    <div class="card">
+      <h3>♕ Dame</h3>
+      <p>Die Dame kann diagonal, horizontal und vertikal ziehen.</p>
+    </div>
+
+    <div class="card">
+      <h3>♔ König</h3>
+      <p>Der König zieht ein Feld in jede Richtung. Schütze ihn!</p>
+    </div>
+  </div>
+</section>
+
+<section id="spielen">
+  <h2 style="text-align:center">♟ Spiele Schach</h2>
+  <p style="text-align:center">Wähle eine Figur und danach ihr Zielfeld.</p>
+
+  <div id="board"></div>
+  <p id="message">Weiß ist am Zug.</p>
+
+  <div style="text-align:center">
+    <button onclick="resetBoard()">Neustart</button>
+  </div>
+</section>
+
+<section>
+  <h2>🔥 Schach-Tipps</h2>
+  <div class="card">
+    <p>1. Kontrolliere das Zentrum.</p>
+    <p>2. Entwickle deine Springer und Läufer.</p>
+    <p>3. Bringe deinen König durch Rochade in Sicherheit.</p>
+    <p>4. Stelle deine Figuren nicht unnötig ein.</p>
+    <p>5. Denke vor jedem Zug nach!</p>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="contact">
+    <h2>📱 Fragen zum Schach?</h2>
+    <p>Du kannst mich über WhatsApp erreichen!</p>
+    <button onclick="alert('Hier kann ein sicherer, freigegebener WhatsApp-Kontaktlink eingefügt werden.')">
+      Schreiben 💬
+    </button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Snow Chess Academy ♟
+  <br><br>
+  Learn. Play. Improve.
+</footer>
+
+<script>
+const pieces = {
+  r:"♜",n:"♞",b:"♝",q:"♛",
+  k:"♚",p:"♟",
+  R:"♖",N:"♘",B:"♗",Q:"♕",
+  K:"♔",P:"♙"
+};
+
+let board = [];
+
+function resetBoard() {
+  board = [
+    ..."rnbqkbnr",
+    ..."pppppppp",
+    ...Array(32).fill(""),
+    ..."PPPPPPPP",
+    ..."RNBQKBNR"
+  ];
+
+  render();
+}
+
+let selected = null;
+
+function render() {
+  const container = document.getElementById("board");
+  container.innerHTML = "";
+
+  board.forEach((piece,i) => {
+    const square = document.createElement("div");
+    square.className =
+      "square " + ((Math.floor(i/8)+i%8)%2 ? "dark":"light");
+
+    if (selected === i) square.classList.add("selected");
+
+    square.textContent = pieces[piece] || "";
+
+    square.onclick = () => {
+      if(selected === null) {
+        if(piece) selected = i;
+      } else {
+        if(i !== selected) {
+          board[i] = board[selected];
+          board[selected] = "";
+        }
+        selected = null;
+      }
+
+      render();
+    };
+
+    container.appendChild(square);
+  });
+}
+
+resetBoard();
+</script>
+
+</body>
+</html>
+<a href="https://wa.me/4916099688136"
+   target="_blank">
+   <button>💬 Schreiben</button>
+</a>
